@@ -1,0 +1,8 @@
+/* Tailwind CSS v4 (Vite plugin). For Tailwind v3 use the three @tailwind lines instead. */
+@import "tailwindcss";
+
+/* Tailwind v3 alternative:
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*/
