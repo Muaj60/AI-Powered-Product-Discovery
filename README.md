@@ -43,24 +43,25 @@ This project aims to solve these problems through AI-powered product discovery, 
 - Product price and specification comparison (side by side)
 - AI-based product recommendations with explanations
 - Product source links
-- Admin dashboard for managing data sources, data collection, and product records
+- Admin dashboard for managing data sources, data collection jobs, product records, and activity logs
 
 ### Future Enhancements
 
 - Product price history and trend visualization
-- User accounts, search history, and saved products
+- Full user accounts, search history, and saved products
 - More product categories and data sources
 
 ## Technology Stack
 
 | Part | Technologies |
 |---|---|
-| Frontend | React.js, HTML, Tailwind CSS, DaisyUI, JavaScript |
+| Frontend | React.js (Vite), Tailwind CSS, JavaScript |
 | Backend | Node.js, Express.js (REST API) |
 | Database | PostgreSQL |
 | Data Collection | Python, BeautifulSoup, Requests, Playwright |
 | AI Integration | OpenAI API (GPT model) |
-| Tools | Git, GitHub, VS Code |
+| Deployment | Vercel (frontend), Render (backend and database) |
+| Tools | Git, GitHub, VS Code, Figma / Draw.io |
 
 ## System Architecture
 
@@ -79,23 +80,71 @@ The backend also calls the AI Service (OpenAI API). A separate Python pipeline c
 7. The system compares product specifications and prices.
 8. The user views the results and original product links.
 
+## UI Screens
+
+The frontend currently contains these screens:
+
+| Screen | File |
+|---|---|
+| Landing / Home | `src/pages/Landing.jsx` |
+| Login | `src/pages/Login.jsx` |
+| Registration | `src/pages/Register.jsx` |
+| Dashboard | `src/pages/Dashboard.jsx` |
+| User Profile | `src/pages/Profile.jsx` |
+| Products (browse and compare) | `src/pages/Products.jsx` |
+| AI Interaction Page | `src/pages/AIPage.jsx` |
+| Admin Panel (Products, Sources, Jobs, Logs tabs) | `src/pages/admin/` |
+
+Note: the screens currently run on sample data (`src/data/mockData.js`). Backend and AI integration are planned for the next development weeks.
+
 ## Repository Structure
 
 ```
-frontend/        React user interface
-backend/         Node.js + Express.js REST API
-database/        PostgreSQL schema (schema.sql)
-scraper/         Python data collection and cleaning
-documentation/   Proposal, SRS, System Design Document
-diagrams/        Architecture, ER, Use Case, and Activity diagrams
+frontend/
+  my-project/        React + Vite + Tailwind user interface
+    src/
+      components/    Reusable UI parts (Navbar, AuthShell, ui)
+      pages/         Screens (Landing, Login, Dashboard, AI, Admin, ...)
+      data/          Sample data used by the UI for now
+      utils/         Helper functions
+backend/             Node.js + Express.js REST API
+database/            PostgreSQL schema (schema.sql)
+scraper/             Python data collection and cleaning
+documentation/       Proposal, SRS, System Design, UI Design documents
+diagrams/            Architecture, ER, Use Case, and Activity diagrams
+design/              UI wireframes and user flow
 README.md
 ```
+
+## Setup Instructions
+
+### Prerequisites
+
+- Node.js 18 or newer and npm
+- PostgreSQL 14 or newer (needed once the backend is connected)
+- Python 3.10 or newer (needed for the scraper)
+- Git
+
+
+
+## Project Status
+
+| Module | Status |
+|---|---|
+| Documentation (Proposal, SRS, System Design, UI Design) | Done |
+| Database schema | Done |
+| Frontend UI screens | Done (sample data) |
+| Backend API | In progress |
+| AI integration | Planned |
+| Scraper / data collection | Planned |
+| Deployment | Planned |
 
 ## Documentation
 
 - `documentation/CSE4104-7C-T10_Proposal.pdf`
 - `documentation/CSE4104-7C-T10_SRS.pdf`
 - `documentation/CSE4104-7C-T10_SystemDesign.pdf`
+
 
 ## Diagrams
 
